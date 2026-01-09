@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #0f1020, #2a0b3d);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      margin: 0 0 12px;
+      line-height: 1.1;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #ff5da2, #7c5cff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      color: #ddd;
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .primary {
+      background: linear-gradient(90deg, #ff5da2, #7c5cff);
+      color: #fff;
+    }
+
+    .secondary {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+    }
+
+    .note {
+      display: none;
+      margin-top: 24px;
+      padding: 18px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 16px;
+    }
+
+    .signature {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #bbb;
+    }
+
+    .photo-box {
+      margin-top: 24px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .photo-box img {
+      width: 100%;
+      display: block;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      width: 60px;
+      height: 75px;
+      border-radius: 50% 50% 45% 45%;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-130vh); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Happy Birthday, <span id="herName">MY BABA</span> 🎂</h1>
+
+    <p>
+      I wanted to give you something simple, just for you.
+      A small corner of the internet that reminds you how special you are to me.
+    </p>
+
+    <div class="buttons">
+      <button class="primary" id="openBtn">Open your message ✨</button>
+    </div>
+
+    <div class="note" id="note">
+      <p id="noteText">
+        
+        <P>Happy Birthday, my baba ❤️</P>
+
+<P>I just want you to know how genuinely lovely you are as a person.
+Your kindness, your warmth, and the way you care for people so naturally
+are things I truly admire about you.</P>
+
+<P>You have this quiet way of being there for others that makes everyone
+feel comfortable and valued, and it’s one of the many reasons you’re so special.
+The world honestly feels a little brighter because you’re in it.</P>
+
+<P>I love you very much My Everything!!!
+In the simple, happy way that comes from knowing someone this wonderful.
+Being with you makes life softer, funnier, and better.</P>
+
+<P>Thank you for being exactly who you are.
+I hope today reminds you how special,loved and appreciated you are.</P>
+
+<P> Happy Birthday, my pudding 🎂✨</P>    
+
+</p>
+      <div class="signature">— <span id="fromName">Muhib</span></div>
+    </div>
+
+    <div class="photo-box">
+      <img src="her-photo.jpg" alt="Her photo">
+    </div>
+  </div>
+
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const herName = "Baba";      // CHANGE THIS
+    const fromName = "Muhib";   // CHANGE THIS
+
+    document.getElementById("herName").textContent = herName;
+    document.getElementById("fromName").textContent = fromName;
+
+    const btn = document.getElementById("openBtn");
+    const note = document.getElementById("note");
+    const musicBtn = document.getElementById("musicBtn");
+    const music = document.getElementById("music");
+
+    btn.onclick = () => {
+      note.style.display = "block";
+      launchBalloons();
+    };
+
+    let playing = false;
+    musicBtn.onclick = async () => {
+      try {
+        if (!playing) {
+          await music.play();
+          musicBtn.textContent = "Pause music ⏸";
+        } else {
+          music.pause();
+          musicBtn.textContent = "Play music ♪";
+        }
+        playing = !playing;
+      } catch {
+        alert("Add a music.mp3 file to the folder first.");
+      }
+    };
+
+    function launchBalloons() {
+      for (let i = 0; i < 12; i++) {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        b.style.left = Math.random() * 100 + "%";
+        b.style.background = ["#ff5da2","#7c5cff","#ffd166","#4dd6c8"][i % 4];
+        b.style.animationDuration = 8 + Math.random() * 6 + "s";
+        document.body.appendChild(b);
+      }
+    }
+  </script>
+
+</body>
+</html>
